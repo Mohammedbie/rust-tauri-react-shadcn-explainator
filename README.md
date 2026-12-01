@@ -1,0 +1,26 @@
+# Rust Explainator
+
+A desktop application built with Rust, Tauri 2, React, TypeScript, Vite,
+Tailwind CSS, and shadcn/ui. The frontend presents a short interactive
+introduction to Rust ownership and borrowing.
+
+## Project structure
+
+- `src/app` contains application composition.
+- `src/features/rust-explainer` owns the Rust explainer flow and its content.
+- `src/components/ui` contains reusable shadcn/ui components.
+- `src/styles` contains global design tokens and styles.
+- `src-tauri/src` contains the Tauri runtime entry points. Add backend layers
+  when application behavior requires them; do not put business logic in
+  commands.
+
+## Development
+
+Install dependencies with `npm install`, then start the frontend with
+`npm run dev` or the desktop application with `npm run tauri dev`.
+
+Run the TypeScript check and production build with `npm run build`.
+
+## Recommended IDE Setup
+
+- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
