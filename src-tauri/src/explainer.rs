@@ -17,6 +17,15 @@ pub enum ExplainerStep {
         detail_title: String,
         detail_description: String,
     },
+    #[serde(rename = "quiz")]
+    Quiz {
+        question: String,
+        correct_answer: String,
+        correct_message: String,
+        incorrect_message: String,
+        detail_title: String,
+        detail_description: String,
+    },
 }
 
 pub fn get_steps() -> Vec<ExplainerStep> {
@@ -40,6 +49,14 @@ pub fn get_steps() -> Vec<ExplainerStep> {
             description: "Rust ownership simply means if you own it, then I can't own it unless you lost it.".to_string(),
             detail_title: "Borrowing".to_string(),
             detail_description: "Borrowing allows you to temporarily use a value without taking ownership, ensuring safe access while respecting Rust's ownership rules.".to_string(),
+        },
+        ExplainerStep::Quiz {
+            question: "Can two variables own a single resource or value?".to_string(),
+            correct_answer: "No".to_string(),
+            correct_message: "Bravo! Correct Answer.".to_string(),
+            incorrect_message: "Not true! they can't. Only one owner at a time.".to_string(),
+            detail_title: "Ownership Rules".to_string(),
+            detail_description: "In Rust, every value can have exactly one owner at a time. This is a fundamental rule that prevents data races and ensures memory safety.".to_string(),
         },
         ExplainerStep::Card {
             image: "key-handover.gif".to_string(),

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
+import { validateQuizAnswer } from "./rust-explainer-validation";
 import rustImage from "@/assets/rambo-firing.gif";
 import ownershipImage from "@/assets/shotten-man.gif";
 import borrowingImage from "@/assets/key-handover.gif";
@@ -20,6 +21,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type ExplainerStepDoor = {
   type: "door";
@@ -37,7 +40,17 @@ type ExplainerStepCard = {
   detail_description: string;
 };
 
-type ExplainerStep = ExplainerStepDoor | ExplainerStepCard;
+type ExplainerStepQuiz = {
+  type: "quiz";
+  question: string;
+  correct_answer: string;
+  correct_message: string;
+  incorrect_message: string;
+  detail_title: string;
+  detail_description: string;
+};
+
+type ExplainerStep = ExplainerStepDoor | ExplainerStepCard | ExplainerStepQuiz;
 
 // Map image file names to imports
 const imageMap: Record<string, string> = {
@@ -51,6 +64,13 @@ export function RustExplainer() {
   const [currentStep, setCurrentStep] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [quizInput, setQuizInput] = useState("");
+  const [quizFeedback, setQuizFeedback] = useState<{
+    message: string;
+    isCorrect: boolean;
+    isValid: boolean;
+  } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     async function loadSteps() {
@@ -85,6 +105,31 @@ export function RustExplainer() {
 
   function showNextStep() {
     setCurrentStep((current) => (current + 1) % steps.length);
+    setQuizInput("");
+    setQuizFeedback(null);
+  }
+
+  async function handleQuizSubmit() {
+    if (step.type !== "quiz") return;
+
+    setIsSubmitting(true);
+    try {
+      const response = await validateQuizAnswer(currentStep, quizInput);
+
+      setQuizFeedback({
+        message: response.message,
+        isCorrect: response.is_correct ?? false,
+        isValid: response.is_valid,
+      });
+    } catch (err) {
+      setQuizFeedback({
+        message: `Error validating answer. Please try again. ${err instanceof Error ? err.message : err}`,
+        isCorrect: false,
+        isValid: false,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -99,7 +144,7 @@ export function RustExplainer() {
           <DialogTrigger render={<Button className="center-button" />}>
             α
           </DialogTrigger>
-        ) : (
+        ) : step.type === "card" ? (
           <Card className="w-[min(90vw,32rem)]">
             <img
               src={imageMap[step.image]}
@@ -114,6 +159,73 @@ export function RustExplainer() {
               <DialogTrigger render={<Button />}>Next</DialogTrigger>
             </CardFooter>
           </Card>
+        ) : (
+          <Card className="w-[min(90vw,32rem)]">
+            <CardHeader>
+              <CardTitle>{step.question}</CardTitle>
+            </CardHeader>
+            <div className="px-6 space-y-4">
+              <Input
+                placeholder="Yes or No"
+                value={quizInput}
+                onChange={(e) => setQuizInput(e.target.value)}
+                onKeyPress={(e) => {
+                  if (
+                    e.key === "Enter" &&
+                    !quizFeedback?.isValid &&
+                    !isSubmitting
+                  ) {
+                    handleQuizSubmit();
+                  }
+                }}
+                disabled={quizFeedback?.isValid}
+              />
+              {!quizFeedback?.isValid && (
+                <Button
+                  onClick={handleQuizSubmit}
+                  className="w-full"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Validating..." : "Submit"}
+                </Button>
+              )}
+              {quizFeedback && (
+                <>
+                  <Alert
+                    variant={
+                      quizFeedback.isValid && quizFeedback.isCorrect
+                        ? "default"
+                        : "destructive"
+                    }
+                  >
+                    <AlertTitle>
+                      {quizFeedback.isValid && quizFeedback.isCorrect
+                        ? "✓"
+                        : "✗"}
+                    </AlertTitle>
+                    <AlertDescription>{quizFeedback.message}</AlertDescription>
+                  </Alert>
+                  {quizFeedback.isValid && (
+                    <DialogTrigger render={<Button className="w-full" />}>
+                      Next
+                    </DialogTrigger>
+                  )}
+                  {!quizFeedback.isValid && (
+                    <Button
+                      onClick={() => {
+                        setQuizFeedback(null);
+                        setQuizInput("");
+                      }}
+                      className="w-full"
+                      variant="outline"
+                    >
+                      Try Again
+                    </Button>
+                  )}
+                </>
+              )}
+            </div>
+          </Card>
         )}
         <DialogContent>
           <DialogHeader>
@@ -125,3 +237,4 @@ export function RustExplainer() {
     </main>
   );
 }
+
