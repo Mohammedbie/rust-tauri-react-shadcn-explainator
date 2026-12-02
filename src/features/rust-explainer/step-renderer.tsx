@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { NormalQuiz } from "../../components/custom/normal-quiz";
 import { MultipleChoiceQuiz } from "../../components/custom/multiple-choice-quiz";
+import { ComparisonCard } from "../../components/custom/comparison-card";
 import type { ExplainerStep } from "./dtos/types";
 
 export function renderStep(
@@ -28,6 +29,16 @@ export function renderStep(
   if (step.type === "door") {
     return {
       trigger: <DialogTrigger render={<Button className="center-button" />}>α</DialogTrigger>,
+    };
+  }
+
+  if (step.type === "comparison") {
+    return {
+      trigger: (
+        <div className="flex justify-center">
+          <ComparisonCard next={<DialogTrigger render={nextButton} />} />
+        </div>
+      ),
     };
   }
 

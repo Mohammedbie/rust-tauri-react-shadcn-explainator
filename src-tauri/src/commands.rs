@@ -1,11 +1,17 @@
-use crate::models::{ExplainerStep, QuizValidationResponse};
+use crate::models::{ExplainerStep, QuizValidationResponse, ComparisonData};
 use crate::data::get_steps;
+use crate::comparison::get_comparison_data as get_comparison_data_impl;
 use crate::validators_multiple::validate_multiple_choice_answer;
 use crate::validators_normal::validate_normal_answer;
 
 #[tauri::command]
 pub fn get_explainer_steps() -> Vec<ExplainerStep> {
     get_steps()
+}
+
+#[tauri::command]
+pub fn get_comparison_data() -> ComparisonData {
+    get_comparison_data_impl()
 }
 
 #[tauri::command]

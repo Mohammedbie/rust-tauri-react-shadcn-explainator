@@ -1,10 +1,14 @@
-use crate::models::{ExplainerStep, QuizChoice, QuizValidationResponse};
+use crate::models::{ExplainerStep, QuizChoice};
 
 pub fn get_steps() -> Vec<ExplainerStep> {
     vec![
         ExplainerStep::Door {
             detail_title: "Open the door!".to_string(),
             detail_description: "This action cannot be undone. This will permanently lock you down inside the Rusty world.".to_string(),
+        },
+        ExplainerStep::Comparison {
+            detail_title: "Rust Comparison".to_string(),
+            detail_description: "Understand Rust's advantages and how it compares to other languages like C++.".to_string(),
         },
         ExplainerStep::Card {
             image: "rambo-firing.gif".to_string(),

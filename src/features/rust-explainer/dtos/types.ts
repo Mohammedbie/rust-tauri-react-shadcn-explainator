@@ -40,8 +40,27 @@ export type ExplainerStepCard = {
   detail_description: string;
 };
 
+export type ComparisonStep = {
+  type: "comparison";
+  detail_title: string;
+  detail_description: string;
+};
+
 export type ExplainerStep =
   | ExplainerStepDoor
   | ExplainerStepCard
   | NormalQuizStep
-  | MultipleChoiceQuizStep;
+  | MultipleChoiceQuizStep
+  | ComparisonStep;
+
+export type ComparisonRow = {
+  label: string;
+  rust_pros?: string;
+  rust_cons?: string;
+  cpp_value?: string;
+};
+
+export type ComparisonData = {
+  advantages_disadvantages: ComparisonRow[];
+  rust_vs_cpp: ComparisonRow[];
+};
