@@ -8,8 +8,8 @@ import { Label } from "@/components/ui/label";
 import {
   validateMultipleChoiceQuiz,
   type QuizValidationResponse,
-} from "./rust-explainer-validation";
-import type { MultipleChoiceQuizStep } from "./types";
+} from "../../features/rust-explainer/rust-explainer-validation";
+import type { MultipleChoiceQuizStep } from "../../features/rust-explainer/dtos/types";
 
 export function MultipleChoiceQuiz({
   step,

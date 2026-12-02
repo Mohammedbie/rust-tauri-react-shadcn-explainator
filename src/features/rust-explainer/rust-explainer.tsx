@@ -3,8 +3,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { Dialog } from "@/components/ui/dialog";
 import { DialogContent_ } from "./step-renderer";
 import { renderStep } from "./step-renderer";
-import { assets } from "./assets";
-import type { ExplainerStep } from "./types";
+import { assets } from "./dtos/assets";
+import type { ExplainerStep } from "./dtos/types";
 
 export function RustExplainer() {
   const [steps, setSteps] = useState<ExplainerStep[]>([]);

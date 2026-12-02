@@ -6,8 +6,8 @@ import { Input } from "@/components/ui/input";
 import {
   validateQuizAnswer,
   type QuizValidationResponse,
-} from "./rust-explainer-validation";
-import type { NormalQuizStep } from "./types";
+} from "../../features/rust-explainer/rust-explainer-validation";
+import type { NormalQuizStep } from "../../features/rust-explainer/dtos/types";
 
 export function NormalQuiz({
   step,

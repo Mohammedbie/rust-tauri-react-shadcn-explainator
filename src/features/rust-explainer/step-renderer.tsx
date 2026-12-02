@@ -14,9 +14,9 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { NormalQuiz } from "./normal-quiz";
-import { MultipleChoiceQuiz } from "./multiple-choice-quiz";
-import type { ExplainerStep } from "./types";
+import { NormalQuiz } from "../../components/custom/normal-quiz";
+import { MultipleChoiceQuiz } from "../../components/custom/multiple-choice-quiz";
+import type { ExplainerStep } from "./dtos/types";
 
 export function renderStep(
   step: ExplainerStep,
