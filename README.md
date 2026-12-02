@@ -3,14 +3,17 @@
 A desktop application built with Rust, Tauri 2, React, TypeScript, Vite,
 Tailwind CSS, and shadcn/ui. The frontend presents a short interactive
 introduction to Rust ownership and borrowing.
+The explainer includes a multiple-choice borrowing quiz; select all applicable
+answers and submit them for validation before continuing.
 
 ## Project structure
 
 - `src/app` contains application composition.
-- `src/features/rust-explainer` owns the Rust explainer flow and its content.
+- `src/features/rust-explainer` owns the Rust explainer UI and IPC services.
 - `src/components/ui` contains reusable shadcn/ui components.
 - `src/styles` contains global design tokens and styles.
-- `src-tauri/src` contains the Tauri runtime entry points. Add backend layers
+- `src-tauri/src` contains the explainer content, quiz validation, and Tauri
+  runtime entry points. Add backend layers
   when application behavior requires them; do not put business logic in
   commands.
 

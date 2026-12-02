@@ -15,3 +15,13 @@ export function validateQuizAnswer(
     userAnswer: userAnswer,
   });
 }
+
+export function validateMultipleChoiceQuiz(
+  stepIndex: number,
+  selectedChoices: string[]
+): Promise<QuizValidationResponse> {
+  return invoke<QuizValidationResponse>("validate_multiple_choice_quiz", {
+    stepIndex,
+    selectedChoices,
+  });
+}

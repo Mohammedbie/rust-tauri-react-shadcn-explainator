@@ -2,6 +2,10 @@ import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
 import { validateQuizAnswer } from "./rust-explainer-validation";
+import {
+  MultipleChoiceQuiz,
+  type MultipleChoiceQuizStep,
+} from "./multiple-choice-quiz";
 import rustImage from "@/assets/rambo-firing.gif";
 import ownershipImage from "@/assets/shotten-man.gif";
 import borrowingImage from "@/assets/key-handover.gif";
@@ -50,7 +54,11 @@ type ExplainerStepQuiz = {
   detail_description: string;
 };
 
-type ExplainerStep = ExplainerStepDoor | ExplainerStepCard | ExplainerStepQuiz;
+type ExplainerStep =
+  | ExplainerStepDoor
+  | ExplainerStepCard
+  | ExplainerStepQuiz
+  | MultipleChoiceQuizStep;
 
 // Map image file names to imports
 const imageMap: Record<string, string> = {
@@ -159,6 +167,16 @@ export function RustExplainer() {
               <DialogTrigger render={<Button />}>Next</DialogTrigger>
             </CardFooter>
           </Card>
+        ) : step.type === "multiple_choice_quiz" ? (
+          <MultipleChoiceQuiz
+            step={step}
+            stepIndex={currentStep}
+            next={
+              <DialogTrigger render={<Button className="w-full" />}>
+                Next
+              </DialogTrigger>
+            }
+          />
         ) : (
           <Card className="w-[min(90vw,32rem)]">
             <CardHeader>
