@@ -62,7 +62,10 @@ export function NormalQuiz({
           autoFocus
         />
         {feedback && (
-          <Alert variant={feedback.is_correct ? "default" : "destructive"}>
+          <Alert
+            variant={feedback.is_correct ? "default" : "destructive"}
+            className={feedback.is_correct ? "quiz-correct-answer" : "quiz-wrong-answer"}
+          >
             <AlertDescription>{feedback.message}</AlertDescription>
           </Alert>
         )}
