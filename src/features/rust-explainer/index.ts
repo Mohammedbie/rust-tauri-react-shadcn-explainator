@@ -1,3 +1,5 @@
 export { RustExplainer } from "./rust-explainer";
-export { NormalQuiz, type NormalQuizStep } from "./normal-quiz";
-export { MultipleChoiceQuiz, type MultipleChoiceQuizStep } from "./multiple-choice-quiz";
+export { NormalQuiz } from "./normal-quiz";
+export { MultipleChoiceQuiz } from "./multiple-choice-quiz";
+export type { NormalQuizStep, MultipleChoiceQuizStep, ExplainerStep } from "./types";
+export { renderStep, DialogContent_ } from "./step-renderer";

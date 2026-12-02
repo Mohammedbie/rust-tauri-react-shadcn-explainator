@@ -1,5 +1,4 @@
 import { useId, useState, type ReactNode } from "react";
-
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,22 +9,7 @@ import {
   validateMultipleChoiceQuiz,
   type QuizValidationResponse,
 } from "./rust-explainer-validation";
-
-export type MultipleChoiceQuizStep = {
-  type: "multiple_choice_quiz";
-  question: string;
-  badge: string;
-  choices: [QuizChoice, QuizChoice, QuizChoice];
-  correct_message: string;
-  incorrect_message: string;
-  detail_title: string;
-  detail_description: string;
-};
-
-type QuizChoice = {
-  id: string;
-  label: string;
-};
+import type { MultipleChoiceQuizStep } from "./types";
 
 export function MultipleChoiceQuiz({
   step,
@@ -59,15 +43,15 @@ export function MultipleChoiceQuiz({
   return (
     <Card className="w-[min(90vw,32rem)]">
       <CardHeader>
-        <div className="flex items-start justify-between gap-3 text-left">
+        <div className="flex items-start justify-between gap-3">
           <CardTitle id={questionId}>{step.question}</CardTitle>
           <Badge>{step.badge}</Badge>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <fieldset aria-labelledby={questionId} className="space-y-4 text-left">
-          {step.choices.map((choice, index) => {
-            const choiceId = `${questionId}-${index}`;
+        <fieldset aria-labelledby={questionId} className="space-y-4">
+          {step.choices.map((choice, idx) => {
+            const choiceId = `${questionId}-${idx}`;
             return (
               <div key={choice.id} className="flex items-start gap-3">
                 <Checkbox
@@ -83,9 +67,7 @@ export function MultipleChoiceQuiz({
                     setFeedback(null);
                   }}
                 />
-                <Label htmlFor={choiceId} className="leading-normal">
-                  {choice.label}
-                </Label>
+                <Label htmlFor={choiceId}>{choice.label}</Label>
               </div>
             );
           })}

@@ -1,5 +1,4 @@
 import { useId, useState, type ReactNode } from "react";
-
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,16 +7,7 @@ import {
   validateQuizAnswer,
   type QuizValidationResponse,
 } from "./rust-explainer-validation";
-
-export type NormalQuizStep = {
-  type: "quiz";
-  question: string;
-  correct_answer: string;
-  correct_message: string;
-  incorrect_message: string;
-  detail_title: string;
-  detail_description: string;
-};
+import type { NormalQuizStep } from "./types";
 
 export function NormalQuiz({
   step,
@@ -61,7 +51,6 @@ export function NormalQuiz({
       </CardHeader>
       <CardContent className="space-y-4">
         <Input
-          id={questionId}
           placeholder="Yes or No"
           value={userAnswer}
           onChange={(e) => {

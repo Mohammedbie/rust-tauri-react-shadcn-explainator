@@ -1,5 +1,9 @@
 mod commands;
 mod explainer;
+mod models;
+mod data;
+mod validators_multiple;
+mod validators_normal;
 
 pub use commands::{get_explainer_steps, validate_multiple_choice_quiz, validate_quiz_answer};
 
