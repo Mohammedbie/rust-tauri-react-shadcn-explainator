@@ -281,6 +281,7 @@ This structure is a starting point, not a requirement to create empty folders. A
 - Avoid unnecessary `unsafe` blocks.
 - Document public APIs.
 - Keep functions focused and reasonably small.
+- **Maximum file size: 80 lines** — Rust files must not exceed 80 lines of code. Split larger modules into focused submodules. This ensures readability, testability, and adherence to single responsibility principle.
 
 ## 4.2 Error Handling
 
@@ -657,6 +658,7 @@ React components must:
 - Keep props explicit and typed.
 - Handle loading, error, empty, and success states.
 - Remain reusable where appropriate.
+- **Maximum file size: 80 lines** — React component files must not exceed 80 lines. Extract sub-components, hooks, and utilities into separate files. This maintains component clarity and testability.
 
 Do not create abstractions for hypothetical future requirements.
 
@@ -1024,6 +1026,35 @@ Never introduce a new dependency without understanding why it is needed.
 ---
 
 # 14. Code Quality and Formatting
+
+## 14.0 Maximum File Size Rule
+
+**All code files must not exceed 80 lines of code.** This is a mandatory constraint that ensures:
+
+- **Readability**: Smaller files are easier to understand at a glance
+- **Testability**: Focused files have fewer dependencies and are easier to test
+- **Maintainability**: Clear boundaries between responsibilities reduce bugs
+- **Single Responsibility**: Forces proper module decomposition
+- **Code Review**: Easier and faster to review during PR process
+
+**How to comply:**
+
+- **For Rust**: Split modules into separate files using `mod` declarations. Each validator, service, or domain type should be in its own file.
+- **For React**: Extract components, hooks, and utilities into separate files. Use barrel exports (index.ts) for clean imports.
+- **For TypeScript**: Use separate files for types, utils, services, and constants.
+
+**Exceptions (rare):**
+
+- Generated code
+- Auto-formatted configuration files
+- Files exclusively containing test code (keep tests close to implementation)
+
+**Enforcement:**
+
+Code review checklist:
+- [ ] Does this file exceed 80 lines?
+- [ ] Can any functions or components be extracted to separate files?
+- [ ] Are there multiple responsibilities in this file?
 
 ## 14.1 Rust
 
