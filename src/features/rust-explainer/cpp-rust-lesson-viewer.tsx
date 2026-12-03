@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import type { CppRustLesson } from "./dtos/cpp-rust-learning";
 
 export function CppRustLessonViewer({
@@ -36,7 +37,9 @@ export function CppRustLessonViewer({
         <p className="rounded-md bg-muted p-3">{lesson.key_takeaway}</p>
         <details className="rounded-md border p-3">
           <summary className="cursor-pointer font-medium">From the Rust Book</summary>
-          <p className="mt-2 text-sm text-muted-foreground">{lesson.rust_book_excerpt}</p>
+          <ScrollArea>
+            <p className="mt-2 text-sm text-muted-foreground">{lesson.rust_book_excerpt}</p>
+          </ScrollArea>
         </details>
         <p className="flex flex-wrap gap-4 text-sm">
           <SourceLink href={lesson.rust_book_url} label="Official Rust Book" />
