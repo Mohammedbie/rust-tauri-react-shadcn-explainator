@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Dialog } from "@/components/ui/dialog";
+import { Spinner } from "@/components/ui/spinner";
 import { DialogContent_ } from "./step-renderer";
 import { renderStep } from "./step-renderer";
 import { assets } from "./dtos/assets";
@@ -28,7 +29,13 @@ export function RustExplainer() {
     loadSteps();
   }, []);
 
-  if (isLoading) return <main className="explainer-shell">Loading...</main>;
+  if (isLoading) {
+    return (
+      <main className="explainer-shell flex items-center justify-center">
+        <Spinner className="size-8" />
+      </main>
+    );
+  }
   if (error) return <main className="explainer-shell">Error: {error}</main>;
   if (steps.length === 0) return <main className="explainer-shell">No steps</main>;
 

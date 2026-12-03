@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Spinner } from "@/components/ui/spinner";
 import type { ComparisonData, ComparisonRow } from "@/features/rust-explainer";
 
 type ComparisonType = "advantages_disadvantages" | "rust_vs_cpp";
@@ -60,7 +61,10 @@ export function ComparisonCard({ next }: ComparisonCardProps) {
       <Card className="w-[min(90vw,48rem)]">
         <CardHeader>
           <CardTitle>Rust Comparison</CardTitle>
-          <CardDescription>Loading...</CardDescription>
+          <CardDescription className="flex items-center gap-2">
+            <Spinner className="size-4" />
+            Loading comparison data...
+          </CardDescription>
         </CardHeader>
       </Card>
     );
