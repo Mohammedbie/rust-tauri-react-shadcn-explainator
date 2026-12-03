@@ -5,6 +5,9 @@ Tailwind CSS, and shadcn/ui. The frontend presents a short interactive
 introduction to Rust ownership and borrowing.
 The explainer includes a multiple-choice borrowing quiz; select all applicable
 answers and submit them for validation before continuing.
+It also includes a C++-to-Rust learning card with navigable syntax examples.
+The card loads official Rust Book excerpts over the network through the Rust
+backend, so an internet connection is required to load its lessons.
 
 ## Project structure
 

@@ -70,4 +70,9 @@ pub enum ExplainerStep {
         detail_title: String,
         detail_description: String,
     },
+    #[serde(rename = "cpp_rust_learning")]
+    CppRustLearning {
+        detail_title: String,
+        detail_description: String,
+    },
 }

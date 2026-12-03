@@ -7,17 +7,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
+import { DialogTrigger } from "@/components/ui/dialog";
 import { NormalQuiz } from "../../components/custom/normal-quiz";
 import { MultipleChoiceQuiz } from "../../components/custom/multiple-choice-quiz";
 import { ComparisonCard } from "../../components/custom/comparison-card";
+import { CppRustLearningCard } from "./cpp-rust-learning-card";
 import type { ExplainerStep } from "./dtos/types";
+
+export { DialogContent_ } from "./explainer-dialog-content";
 
 export function renderStep(
   step: ExplainerStep,
@@ -32,11 +29,13 @@ export function renderStep(
     };
   }
 
-  if (step.type === "comparison") {
+  if (step.type === "comparison" || step.type === "cpp_rust_learning") {
+    const StepCard =
+      step.type === "comparison" ? ComparisonCard : CppRustLearningCard;
     return {
       trigger: (
         <div className="flex justify-center">
-          <ComparisonCard next={<DialogTrigger render={nextButton} />} />
+          <StepCard next={<DialogTrigger render={nextButton} />} />
         </div>
       ),
     };
@@ -72,15 +71,4 @@ export function renderStep(
   return {
     trigger: <MultipleChoiceQuiz step={step} stepIndex={currentStep} next={<DialogTrigger render={nextButton} />} />,
   };
-}
-
-export function DialogContent_({ step }: { step: ExplainerStep }) {
-  return (
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>{step.detail_title}</DialogTitle>
-        <DialogDescription>{step.detail_description}</DialogDescription>
-      </DialogHeader>
-    </DialogContent>
-  );
 }

@@ -46,12 +46,19 @@ export type ComparisonStep = {
   detail_description: string;
 };
 
+export type CppRustLearningStep = {
+  type: "cpp_rust_learning";
+  detail_title: string;
+  detail_description: string;
+};
+
 export type ExplainerStep =
   | ExplainerStepDoor
   | ExplainerStepCard
   | NormalQuizStep
   | MultipleChoiceQuizStep
-  | ComparisonStep;
+  | ComparisonStep
+  | CppRustLearningStep;
 
 export type ComparisonRow = {
   label: string;

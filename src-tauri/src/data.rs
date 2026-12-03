@@ -10,6 +10,10 @@ pub fn get_steps() -> Vec<ExplainerStep> {
             detail_title: "Rust Comparison".to_string(),
             detail_description: "Understand Rust's advantages and how it compares to other languages like C++.".to_string(),
         },
+        ExplainerStep::CppRustLearning {
+            detail_title: "C++ to Rust".to_string(),
+            detail_description: "Compare familiar C++ syntax and concepts with Rust, using excerpts from the official Rust Book.".to_string(),
+        },
         ExplainerStep::Card {
             image: "rambo-firing.gif".to_string(),
             image_alt: "Rambo firing".to_string(),

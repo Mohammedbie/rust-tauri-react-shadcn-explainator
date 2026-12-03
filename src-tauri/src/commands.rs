@@ -1,6 +1,7 @@
-use crate::models::{ExplainerStep, QuizValidationResponse, ComparisonData};
-use crate::data::get_steps;
 use crate::comparison::get_comparison_data as get_comparison_data_impl;
+use crate::cpp_rust_learning::{CppRustLesson, get_cpp_rust_lessons_impl};
+use crate::data::get_steps;
+use crate::models::{ComparisonData, ExplainerStep, QuizValidationResponse};
 use crate::validators_multiple::validate_multiple_choice_answer;
 use crate::validators_normal::validate_normal_answer;
 
@@ -12,6 +13,11 @@ pub fn get_explainer_steps() -> Vec<ExplainerStep> {
 #[tauri::command]
 pub fn get_comparison_data() -> ComparisonData {
     get_comparison_data_impl()
+}
+
+#[tauri::command]
+pub async fn get_cpp_rust_lessons() -> Result<Vec<CppRustLesson>, String> {
+    get_cpp_rust_lessons_impl().await
 }
 
 #[tauri::command]

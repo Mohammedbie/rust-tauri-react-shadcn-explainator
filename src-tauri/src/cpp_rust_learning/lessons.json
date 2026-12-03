@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Mutable by default? Not in Rust",
+    "concept": "Both languages infer or declare types, but Rust bindings are immutable unless you opt in to mutation.",
+    "cpp_example": "int count = 0;\ncount = 1;",
+    "rust_example": "let mut count: i32 = 0;\ncount = 1;",
+    "key_takeaway": "Use let for an immutable binding and let mut when reassignment is needed.",
+    "rust_book_excerpt": "",
+    "rust_book_url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
+    "cpp_reference_url": "https://en.cppreference.com/w/cpp/language/cv.html",
+    "source_page": "ch03-01-variables-and-mutability.md"
+  },
+  {
+    "title": "Functions and return values",
+    "concept": "Rust writes parameter and return types after names; the final expression can be returned without the return keyword.",
+    "cpp_example": "int add(int a, int b) {\n    return a + b;\n}",
+    "rust_example": "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}",
+    "key_takeaway": "A semicolon turns an expression into a statement, so omit it on the value returned from a Rust function.",
+    "rust_book_excerpt": "",
+    "rust_book_url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html",
+    "cpp_reference_url": "https://en.cppreference.com/w/cpp/language/functions.html",
+    "source_page": "ch03-03-how-functions-work.md"
+  },
+  {
+    "title": "Ownership and moves",
+    "concept": "Rust tracks who owns each value. Assigning a non-Copy value moves it instead of silently creating another owner.",
+    "cpp_example": "std::string first = \"hello\";\nstd::string second = std::move(first);",
+    "rust_example": "let first = String::from(\"hello\");\nlet second = first; // first can no longer be used",
+    "key_takeaway": "Rust makes moves explicit in the type and ownership rules; clone only when a deep copy is intended.",
+    "rust_book_excerpt": "",
+    "rust_book_url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+    "cpp_reference_url": "https://en.cppreference.com/w/cpp/memory/unique_ptr.html",
+    "source_page": "ch04-01-what-is-ownership.md"
+  },
+  {
+    "title": "References and borrowing",
+    "concept": "Use a reference to access a value without taking ownership. Rust checks that references are valid and prevents conflicting access.",
+    "cpp_example": "void print(const std::string& value) {\n    std::cout << value;\n}",
+    "rust_example": "fn print(value: &str) {\n    println!(\"{value}\");\n}",
+    "key_takeaway": "Many shared references are allowed, or one mutable reference at a time; the borrow checker enforces the rule.",
+    "rust_book_excerpt": "",
+    "rust_book_url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+    "cpp_reference_url": "https://en.cppreference.com/w/cpp/language/reference.html",
+    "source_page": "ch04-02-references-and-borrowing.md"
+  },
+  {
+    "title": "Enums that carry data",
+    "concept": "Rust enums can hold different data in each variant and pair naturally with exhaustive match expressions.",
+    "cpp_example": "enum class Status { Ready, Failed };\n// Payloads commonly use std::variant.",
+    "rust_example": "enum Status { Ready, Failed(String) }\n\nfn show(status: Status) {\n    match status {\n        Status::Ready => println!(\"ready\"),\n        Status::Failed(message) => println!(\"{message}\"),\n    }\n}",
+    "key_takeaway": "Rust enums combine a set of cases with variant-specific data; match makes handling every case explicit.",
+    "rust_book_excerpt": "",
+    "rust_book_url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html",
+    "cpp_reference_url": "https://en.cppreference.com/w/cpp/language/enum.html",
+    "source_page": "ch06-01-defining-an-enum.md"
+  },
+  {
+    "title": "Recoverable errors",
+    "concept": "Rust represents recoverable failure in the return type instead of requiring exceptions for every error path.",
+    "cpp_example": "try {\n    read_file();\n} catch (const std::exception& error) {\n    handle(error);\n}",
+    "rust_example": "fn main() -> Result<(), std::io::Error> {\n    let text = std::fs::read_to_string(\"file.txt\")?;\n    println!(\"{text}\");\n    Ok(())\n}",
+    "key_takeaway": "Result<T, E> makes success and failure visible to callers; the ? operator returns an error early.",
+    "rust_book_excerpt": "",
+    "rust_book_url": "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html",
+    "cpp_reference_url": "https://en.cppreference.com/w/cpp/language/exceptions.html",
+    "source_page": "ch09-02-recoverable-errors-with-result.md"
+  }
+]
