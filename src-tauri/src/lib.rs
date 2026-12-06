@@ -2,10 +2,9 @@ mod commands;
 mod comparison;
 mod cpp_rust_learning;
 mod data;
-mod explainer;
+mod domain;
+mod application;
 mod models;
-mod validators_multiple;
-mod validators_normal;
 
 pub use commands::{
     get_comparison_data, get_cpp_rust_lessons, get_explainer_steps, validate_multiple_choice_quiz,

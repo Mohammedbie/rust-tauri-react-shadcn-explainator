@@ -1,4 +1,4 @@
-use crate::models::{ExplainerStep, QuizChoice};
+use crate::domain::models::{ExplainerStep, QuizChoice};
 
 pub fn get_steps() -> Vec<ExplainerStep> {
     vec![
