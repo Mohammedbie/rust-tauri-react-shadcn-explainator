@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
-import { openUrl } from "@tauri-apps/plugin-opener";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -11,7 +10,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import type { CppRustLesson } from "./dtos/cpp-rust-learning";
+import type { CppRustLesson } from "../types/cpp-rust-learning";
+import { SourceLink } from "./lesson-source-link";
 
 export function CppRustLessonViewer({
   lessons,
@@ -69,38 +69,11 @@ export function CppRustLessonViewer({
     </Card>
   );
 }
-
 function CodeExample({ title, code }: { title: string; code: string }) {
   return (
     <section className="min-w-0">
       <h3 className="mb-1 font-medium">{title}</h3>
       <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs"><code>{code}</code></pre>
     </section>
-  );
-}
-
-function SourceLink({
-  href,
-  label,
-  onError,
-}: {
-  href: string;
-  label: string;
-  onError: () => void;
-}) {
-  return (
-    <a
-      className="inline-flex items-center gap-1 underline underline-offset-4"
-      href={href}
-      onClick={(event) => {
-        event.preventDefault();
-        void openUrl(href).catch((error: unknown) => {
-          console.error("Failed to open external link", error);
-          onError();
-        });
-      }}
-    >
-      {label}<ExternalLink className="size-3" />
-    </a>
   );
 }

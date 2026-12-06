@@ -1,13 +1,12 @@
 import { useId, useState, type ReactNode } from "react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
   validateQuizAnswer,
   type QuizValidationResponse,
-} from "../../features/rust-explainer/rust-explainer-validation";
-import type { NormalQuizStep } from "../../features/rust-explainer/dtos/types";
+} from "../services/rust-explainer-validation";
+import type { NormalQuizStep } from "../types";
+import { NormalQuizFeedback } from "./normal-quiz-parts";
 
 export function NormalQuiz({
   step,
@@ -61,21 +60,12 @@ export function NormalQuiz({
           disabled={isSubmitting || feedback?.is_valid}
           autoFocus
         />
-        {feedback && (
-          <Alert
-            variant={feedback.is_correct ? "default" : "destructive"}
-            className={feedback.is_correct ? "quiz-correct-answer" : "quiz-wrong-answer"}
-          >
-            <AlertDescription>{feedback.message}</AlertDescription>
-          </Alert>
-        )}
-        {feedback?.is_valid ? (
-          next
-        ) : (
-          <Button onClick={submitAnswer} className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? "Validating..." : "Submit"}
-          </Button>
-        )}
+        <NormalQuizFeedback
+          feedback={feedback}
+          isSubmitting={isSubmitting}
+          onSubmit={submitAnswer}
+          next={next}
+        />
       </CardContent>
     </Card>
   );

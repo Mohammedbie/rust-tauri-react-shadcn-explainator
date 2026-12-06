@@ -8,11 +8,11 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DialogTrigger } from "@/components/ui/dialog";
-import { NormalQuiz } from "../../components/custom/normal-quiz";
-import { MultipleChoiceQuiz } from "../../components/custom/multiple-choice-quiz";
-import { ComparisonCard } from "../../components/custom/comparison-card";
+import { NormalQuiz } from "./normal-quiz";
+import { MultipleChoiceQuiz } from "./multiple-choice-quiz";
+import { ComparisonCard } from "./comparison-card";
 import { CppRustLearningCard } from "./cpp-rust-learning-card";
-import type { ExplainerStep } from "./dtos/types";
+import type { ExplainerStep } from "../types";
 
 export { DialogContent_ } from "./explainer-dialog-content";
 

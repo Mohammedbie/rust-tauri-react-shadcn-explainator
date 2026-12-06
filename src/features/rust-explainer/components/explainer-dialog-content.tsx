@@ -4,7 +4,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { ExplainerStep } from "./dtos/types";
+import type { ExplainerStep } from "../types";
 
 export function DialogContent_({ step }: { step: ExplainerStep }) {
   return (

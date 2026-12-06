@@ -1,7 +1,7 @@
-import { RustExplainer } from "@/features/rust-explainer";
+import { RustExplainerPage } from "@/pages/RustExplainerPage";
 
 function App() {
-  return <RustExplainer />;
+  return <RustExplainerPage />;
 }
 
 export default App;

@@ -1,9 +1,9 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import type { QuizChoice } from "../../features/rust-explainer/dtos/types";
+import type { QuizChoice } from "../types";
 
 export function MultipleChoiceOptions({
   choices,
@@ -61,7 +61,10 @@ export function MultipleChoiceResult({
 
   return (
     <>
-      <Alert variant={feedback.is_correct ? "default" : "destructive"}>
+      <Alert
+        variant={feedback.is_correct ? "default" : "destructive"}
+        className={feedback.is_correct ? "quiz-correct-answer" : "quiz-wrong-answer"}
+      >
         <AlertDescription>{feedback.message}</AlertDescription>
       </Alert>
       {feedback.is_valid && next}

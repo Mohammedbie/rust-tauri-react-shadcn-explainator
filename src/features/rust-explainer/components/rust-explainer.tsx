@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
-import { invoke } from "@tauri-apps/api/core";
 import { Dialog } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
-import { DialogContent_ } from "./step-renderer";
-import { renderStep } from "./step-renderer";
-import { assets } from "./dtos/assets";
-import type { ExplainerStep } from "./dtos/types";
+import { DialogContent_, renderStep } from "./step-renderer";
+import { getExplainerSteps } from "../services/explainer-service";
+import { assets } from "../assets";
+import type { ExplainerStep } from "../types";
 
 export function RustExplainer() {
   const [steps, setSteps] = useState<ExplainerStep[]>([]);
@@ -16,7 +15,7 @@ export function RustExplainer() {
   useEffect(() => {
     async function loadSteps() {
       try {
-        const stepsData = await invoke<ExplainerStep[]>("get_explainer_steps");
+        const stepsData = await getExplainerSteps();
         setSteps(stepsData);
         setIsLoading(false);
       } catch (err) {

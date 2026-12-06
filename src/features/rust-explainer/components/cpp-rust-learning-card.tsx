@@ -8,9 +8,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { getCppRustLessons } from "./cpp-rust-learning-service";
+import { getCppRustLessons } from "../services/cpp-rust-learning-service";
 import { CppRustLessonViewer } from "./cpp-rust-lesson-viewer";
-import type { CppRustLesson } from "./dtos/cpp-rust-learning";
+import type { CppRustLesson } from "../types/cpp-rust-learning";
 
 export function CppRustLearningCard({ next }: { next: ReactNode }) {
   const [lessons, setLessons] = useState<CppRustLesson[]>([]);
