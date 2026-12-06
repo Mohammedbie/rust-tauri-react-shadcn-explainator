@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -20,6 +21,7 @@ export function CppRustLessonViewer({
   next: ReactNode;
 }) {
   const [index, setIndex] = useState(0);
+  const [linkError, setLinkError] = useState<string | null>(null);
   const lesson = lessons[index];
 
   return (
@@ -42,9 +44,18 @@ export function CppRustLessonViewer({
           </ScrollArea>
         </details>
         <p className="flex flex-wrap gap-4 text-sm">
-          <SourceLink href={lesson.rust_book_url} label="Official Rust Book" />
-          <SourceLink href={lesson.cpp_reference_url} label="C++ reference" />
+          <SourceLink
+            href={lesson.rust_book_url}
+            label="Official Rust Book"
+            onError={() => setLinkError("Could not open this link in your web browser.")}
+          />
+          <SourceLink
+            href={lesson.cpp_reference_url}
+            label="C++ reference"
+            onError={() => setLinkError("Could not open this link in your web browser.")}
+          />
         </p>
+        {linkError && <p role="alert" className="text-sm text-destructive">{linkError}</p>}
       </CardContent>
       <CardFooter className="flex-wrap justify-between gap-2">
         <Button variant="outline" disabled={index === 0} onClick={() => setIndex(index - 1)}>
@@ -68,9 +79,27 @@ function CodeExample({ title, code }: { title: string; code: string }) {
   );
 }
 
-function SourceLink({ href, label }: { href: string; label: string }) {
+function SourceLink({
+  href,
+  label,
+  onError,
+}: {
+  href: string;
+  label: string;
+  onError: () => void;
+}) {
   return (
-    <a className="inline-flex items-center gap-1 underline underline-offset-4" href={href} target="_blank" rel="noreferrer">
+    <a
+      className="inline-flex items-center gap-1 underline underline-offset-4"
+      href={href}
+      onClick={(event) => {
+        event.preventDefault();
+        void openUrl(href).catch((error: unknown) => {
+          console.error("Failed to open external link", error);
+          onError();
+        });
+      }}
+    >
       {label}<ExternalLink className="size-3" />
     </a>
   );
