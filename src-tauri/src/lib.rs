@@ -1,6 +1,6 @@
 mod commands;
 mod comparison;
-mod cpp_rust_learning;
+mod infrastructure;
 mod data;
 mod domain;
 mod application;
