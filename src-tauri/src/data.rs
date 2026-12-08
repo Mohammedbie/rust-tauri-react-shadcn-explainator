@@ -6,6 +6,13 @@ pub fn get_steps() -> Vec<ExplainerStep> {
             detail_title: "Open the door!".to_string(),
             detail_description: "This action cannot be undone. This will permanently lock you down inside the Rusty world.".to_string(),
         },
+        ExplainerStep::VideoCard {
+            video_id: "5C_HPTJg5ek".to_string(),
+            title: "Rust video".to_string(),
+            description: "Watch this video about Rust.".to_string(),
+            detail_title: "Video".to_string(),
+            detail_description: "Watch this video about Rust.".to_string(),
+        },
         ExplainerStep::Comparison {
             detail_title: "Rust Comparison".to_string(),
             detail_description: "Understand Rust's advantages and how it compares to other languages like C++.".to_string(),

@@ -12,6 +12,7 @@ import { NormalQuiz } from "./normal-quiz";
 import { MultipleChoiceQuiz } from "./multiple-choice-quiz";
 import { ComparisonCard } from "./comparison-card";
 import { CppRustLearningCard } from "./cpp-rust-learning-card";
+import { VideoCard } from "./video-card";
 import type { ExplainerStep } from "../types";
 
 export { DialogContent_ } from "./explainer-dialog-content";
@@ -40,6 +41,11 @@ export function renderStep(
       ),
     };
   }
+
+  if (step.type === "video_card")
+    return {
+      trigger: <VideoCard step={step} next={<DialogTrigger render={nextButton} />} />,
+    };
 
   if (step.type === "card") {
     return {

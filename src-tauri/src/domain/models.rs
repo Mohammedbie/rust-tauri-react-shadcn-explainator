@@ -30,6 +30,14 @@ pub enum ExplainerStep {
         detail_title: String,
         detail_description: String,
     },
+    #[serde(rename = "video_card")]
+    VideoCard {
+        video_id: String,
+        title: String,
+        description: String,
+        detail_title: String,
+        detail_description: String,
+    },
     #[serde(rename = "quiz")]
     Quiz {
         question: String,

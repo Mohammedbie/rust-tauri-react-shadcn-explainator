@@ -6,6 +6,9 @@ mod domain;
 mod application;
 mod models;
 
+#[cfg(test)]
+mod data_tests;
+
 pub use commands::{
     get_comparison_data, get_cpp_rust_lessons, get_explainer_steps, validate_multiple_choice_quiz,
     validate_quiz_answer,

@@ -40,6 +40,15 @@ export type ExplainerStepCard = {
   detail_description: string;
 };
 
+export type VideoCardStep = {
+  type: "video_card";
+  video_id: string;
+  title: string;
+  description: string;
+  detail_title: string;
+  detail_description: string;
+};
+
 export type ComparisonStep = {
   type: "comparison";
   detail_title: string;
@@ -55,6 +64,7 @@ export type CppRustLearningStep = {
 export type ExplainerStep =
   | ExplainerStepDoor
   | ExplainerStepCard
+  | VideoCardStep
   | NormalQuizStep
   | MultipleChoiceQuizStep
   | ComparisonStep

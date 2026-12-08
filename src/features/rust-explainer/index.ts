@@ -5,5 +5,6 @@ export type {
   ExplainerStep,
   MultipleChoiceQuizStep,
   NormalQuizStep,
+  VideoCardStep,
 } from "./types";
 export type { CppRustLesson } from "./types/cpp-rust-learning";
